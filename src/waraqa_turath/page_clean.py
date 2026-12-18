@@ -92,6 +92,8 @@ def dewarp_curved_baselines(
     n_slices: int = 13,
     min_bow_px: float = 3.0,
     max_bow_px: float = 42.0,
+    *,
+    column_offsets: np.ndarray | None = None,
 ) -> tuple[np.ndarray, float]:
     """
     Detect and flatten horizontal baseline curvature (spine bow) across the page width.
@@ -99,6 +101,10 @@ def dewarp_curved_baselines(
     fits a smooth cubic curve dy(x), and flattens via `cv2.remap` if `min_bow_px <= bow <= max_bow_px`.
     """
     h, w = gray.shape
+    if column_offsets is not None:
+        if column_offsets.shape != (w,) or not np.issubdtype(column_offsets.dtype, np.floating):
+            raise ValueError("column_offsets must be a floating array of page width")
+        column_offsets.fill(0)
     if min(h, w) < 300:
         return gray, 0.0
 
@@ -201,6 +207,8 @@ def dewarp_curved_baselines(
         borderMode=cv2.BORDER_CONSTANT,
         borderValue=paper,
     )
+    if column_offsets is not None:
+        column_offsets[:] = col_dy
     return dewarped, round(bow_px, 2)
 
 
