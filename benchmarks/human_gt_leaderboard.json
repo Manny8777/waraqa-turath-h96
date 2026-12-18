@@ -1,0 +1,262 @@
+{
+  "waraqa_v1_stock": {
+    "model": "waraqa_v1_stock",
+    "suites": {
+      "seemorg_general_25": {
+        "pages": 25,
+        "strict_cer": 9.73,
+        "no_tash_cer": 9.69,
+        "base_cer": 5.54,
+        "median_strict_cer": 3.76,
+        "median_base_cer": 1.13,
+        "sec_per_page": 0.1,
+        "total_sec": 2.4,
+        "all_text_strict_cer": 10.11,
+        "all_text_base_cer": 5.81
+      },
+      "seemorg_tashkeel_20": {
+        "pages": 20,
+        "strict_cer": 10.37,
+        "no_tash_cer": 10.55,
+        "base_cer": 7.64,
+        "median_strict_cer": 6.24,
+        "median_base_cer": 1.02,
+        "sec_per_page": 0.08,
+        "total_sec": 1.7,
+        "all_text_strict_cer": 13.51,
+        "all_text_base_cer": 10.97
+      },
+      "freococo_alghayah_20": {
+        "pages": 20,
+        "strict_cer": 1.45,
+        "no_tash_cer": 0.88,
+        "base_cer": 0.18,
+        "median_strict_cer": 1.64,
+        "median_base_cer": 0.0,
+        "sec_per_page": 0.08,
+        "total_sec": 1.7,
+        "all_text_strict_cer": 1.32,
+        "all_text_base_cer": 0.1
+      },
+      "gold24": {
+        "audited_ok": 12,
+        "total": 24,
+        "fp_ok": 2,
+        "fp_total": 10,
+        "ce_ok": 10,
+        "ce_total": 14,
+        "ed102_ok": 10,
+        "ed201_ok": 2,
+        "literal_6029_faaslamnani": true,
+        "literal_9295_atahannat": true,
+        "sec_per_page": 0.18,
+        "total_sec": 4.0
+      }
+    }
+  },
+  "v3_turath_h96": {
+    "model": "v3_turath_h96",
+    "suites": {
+      "seemorg_general_25": {
+        "pages": 25,
+        "strict_cer": 5.12,
+        "no_tash_cer": 4.66,
+        "base_cer": 0.88,
+        "median_strict_cer": 2.33,
+        "median_base_cer": 0.58,
+        "sec_per_page": 0.19,
+        "total_sec": 4.6,
+        "all_text_strict_cer": 5.55,
+        "all_text_base_cer": 1.2
+      },
+      "seemorg_tashkeel_20": {
+        "pages": 20,
+        "strict_cer": 4.54,
+        "no_tash_cer": 3.62,
+        "base_cer": 0.57,
+        "median_strict_cer": 3.93,
+        "median_base_cer": 0.22,
+        "sec_per_page": 0.19,
+        "total_sec": 3.9,
+        "all_text_strict_cer": 7.7,
+        "all_text_base_cer": 3.93
+      },
+      "freococo_alghayah_20": {
+        "pages": 20,
+        "strict_cer": 1.65,
+        "no_tash_cer": 1.04,
+        "base_cer": 0.18,
+        "median_strict_cer": 1.95,
+        "median_base_cer": 0.0,
+        "sec_per_page": 0.18,
+        "total_sec": 3.6,
+        "all_text_strict_cer": 1.56,
+        "all_text_base_cer": 0.1
+      },
+      "gold24": {
+        "audited_ok": 23,
+        "total": 24,
+        "fp_ok": 9,
+        "fp_total": 10,
+        "ce_ok": 14,
+        "ce_total": 14,
+        "ed102_ok": 11,
+        "ed201_ok": 12,
+        "literal_6029_faaslamnani": true,
+        "literal_9295_atahannat": true,
+        "sec_per_page": 0.3,
+        "total_sec": 6.8
+      }
+    }
+  },
+  "nuqta_4b": {
+    "model": "nuqta_4b",
+    "prompt": "Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.",
+    "suites": {
+      "seemorg_general_25": {
+        "pages": 25,
+        "strict_cer": 13.35,
+        "no_tash_cer": 12.63,
+        "base_cer": 1.46,
+        "median_strict_cer": 3.27,
+        "median_base_cer": 0.98,
+        "sec_per_page": 5.07,
+        "total_sec": 126.8
+      },
+      "seemorg_tashkeel_20": {
+        "pages": 20,
+        "strict_cer": 9.65,
+        "no_tash_cer": 7.74,
+        "base_cer": 4.49,
+        "median_strict_cer": 10.0,
+        "median_base_cer": 4.76,
+        "sec_per_page": 5.91,
+        "total_sec": 118.2
+      },
+      "freococo_alghayah_20": {
+        "pages": 20,
+        "strict_cer": 1.28,
+        "no_tash_cer": 0.34,
+        "base_cer": 0.18,
+        "median_strict_cer": 1.37,
+        "median_base_cer": 0.12,
+        "sec_per_page": 3.75,
+        "total_sec": 74.9
+      },
+      "gold24": {
+        "audited_ok": 18,
+        "total": 24,
+        "fp_ok": 7,
+        "fp_total": 10,
+        "ce_ok": 11,
+        "ce_total": 14,
+        "ed102_ok": 9,
+        "ed201_ok": 9,
+        "literal_6029_faaslamnani": false,
+        "literal_9295_atahannat": false,
+        "sec_per_page": 9.53,
+        "total_sec": 219.2
+      }
+    }
+  },
+  "dots_ocr": {
+    "model": "dots_ocr",
+    "prompt": "Extract the text content from this image.",
+    "suites": {
+      "seemorg_general_25": {
+        "pages": 25,
+        "strict_cer": 13.26,
+        "no_tash_cer": 8.03,
+        "base_cer": 2.96,
+        "median_strict_cer": 8.21,
+        "median_base_cer": 1.21,
+        "sec_per_page": 3.02,
+        "total_sec": 75.5
+      },
+      "seemorg_tashkeel_20": {
+        "pages": 20,
+        "strict_cer": 24.66,
+        "no_tash_cer": 23.46,
+        "base_cer": 9.33,
+        "median_strict_cer": 8.93,
+        "median_base_cer": 1.64,
+        "sec_per_page": 3.76,
+        "total_sec": 75.2
+      },
+      "freococo_alghayah_20": {
+        "pages": 20,
+        "strict_cer": 11.15,
+        "no_tash_cer": 7.1,
+        "base_cer": 6.14,
+        "median_strict_cer": 6.21,
+        "median_base_cer": 0.4,
+        "sec_per_page": 5.0,
+        "total_sec": 99.9
+      },
+      "gold24": {
+        "audited_ok": 12,
+        "total": 24,
+        "fp_ok": 4,
+        "fp_total": 10,
+        "ce_ok": 8,
+        "ce_total": 14,
+        "ed102_ok": 9,
+        "ed201_ok": 3,
+        "literal_6029_faaslamnani": true,
+        "literal_9295_atahannat": false,
+        "sec_per_page": 5.89,
+        "total_sec": 135.4
+      }
+    }
+  },
+  "paddleocr_vl_16": {
+    "model": "paddleocr_vl_16",
+    "prompt": "OCR:",
+    "suites": {
+      "seemorg_general_25": {
+        "pages": 25,
+        "strict_cer": 23.77,
+        "no_tash_cer": 14.79,
+        "base_cer": 11.0,
+        "median_strict_cer": 13.83,
+        "median_base_cer": 5.72,
+        "sec_per_page": 1.61,
+        "total_sec": 40.2
+      },
+      "seemorg_tashkeel_20": {
+        "pages": 20,
+        "strict_cer": 47.77,
+        "no_tash_cer": 33.45,
+        "base_cer": 28.8,
+        "median_strict_cer": 43.6,
+        "median_base_cer": 18.4,
+        "sec_per_page": 1.71,
+        "total_sec": 34.1
+      },
+      "freococo_alghayah_20": {
+        "pages": 20,
+        "strict_cer": 14.47,
+        "no_tash_cer": 5.41,
+        "base_cer": 3.85,
+        "median_strict_cer": 12.25,
+        "median_base_cer": 3.53,
+        "sec_per_page": 1.15,
+        "total_sec": 23.0
+      },
+      "gold24": {
+        "audited_ok": 1,
+        "total": 24,
+        "fp_ok": 1,
+        "fp_total": 10,
+        "ce_ok": 0,
+        "ce_total": 14,
+        "ed102_ok": 1,
+        "ed201_ok": 0,
+        "literal_6029_faaslamnani": false,
+        "literal_9295_atahannat": false,
+        "sec_per_page": 5.11,
+        "total_sec": 117.6
+      }
+    }
+  }
+}

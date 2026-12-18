@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "waraqa-turath"
+version = "0.1.0"
+description = "High-resolution (H=96) Classical Arabic, Hadith & Full-Tashkeel OCR reader, grayscale scan cleaner, and framed-margin layout post-processor built on Waraqa"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Al-Jami (hadith.dev) Contributors" }]
+keywords = ["ocr", "arabic", "turath", "hadith", "tashkeel", "onnx", "waraqa"]
+dependencies = [
+    "waraqa>=0.1.2",
+    "huggingface_hub>=0.23.0",
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+]
+
+[project.urls]
+Homepage = "https://github.com/Manny8777/waraqa-turath-h96"
+Repository = "https://github.com/Manny8777/waraqa-turath-h96"
+Models = "https://huggingface.co/manny8777/waraqa-turath-h96"
+Issues = "https://github.com/Manny8777/waraqa-turath-h96/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/waraqa_turath"]
