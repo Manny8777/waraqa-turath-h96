@@ -31,19 +31,92 @@ Scaled up and domain-finetuned from [`ieasybooks/waraqa`](https://github.com/iea
 
 ---
 
-## Quickstart
+## Quickstart — standalone CLI
+
+Python 3.10+ is required. The CLI is a separate executable, built on Waraqa 0.1.2
+for detection, PDF processing, and exports. It does not require the Rust project.
 
 ```bash
-pip install waraqa huggingface_hub opencv-python-headless pillow numpy
-pip install -e .
+python -m pip install -e .
+waraqa-turath --help
+waraqa-turath example.pdf
 ```
+
+The reader and auxiliary models download automatically and are cached for offline use.
+The default book output directory is `example-turath/` (separate from stock Waraqa).
+It contains TXT, Markdown, DOCX, EPUB, HTML, JSONL, page JSON, assets, and a
+searchable PDF when the upstream exporter can generate one.
+
+```bash
+# Download the models once, then work offline
+waraqa-turath --download
+waraqa-turath example.pdf --offline
+
+# Process a range of pages with multiple CPU worker processes
+waraqa-turath example.pdf --pages 1-50 --workers 4 --threads 1 -o results
+
+# Use a local reader and auxiliary models (flat or book/ directory)
+waraqa-turath example.pdf --model /path/to/waraqa-turath-h96.onnx --model-dir /path/to/models --offline
+
+# Whole-page images; omit --page for individual text line images
+waraqa-turath --page scan.png
+waraqa-turath line_crop.png
+
+# Use FP32 weights if FP16 is unsupported by the runtime
+waraqa-turath example.pdf --fp32
+
+# Compare the same H96 reader without the additional Turath processing
+waraqa-turath example.pdf --no-clean --no-framed-layout --no-reorder -o baseline
+```
+
+### Switches
+
+| Option | Effect |
+|---|---|
+| `--pages 1-20,25` | Select physical PDF pages (1-based) |
+| `-o / --out` | Output directory |
+| `--workers N`, `--threads N` | Worker processes and ONNX threads per worker |
+| `--no-clean` | Disable all scan cleanup, including dewarping |
+| `--no-borders` | Skip dark scanner-edge/gutter masking |
+| `--no-illumination` | Skip grayscale background normalization |
+| `--no-despeckle` | Keep tiny isolated pixel components |
+| `--no-dewarp` | Skip curved-baseline correction |
+| `--no-framed-layout` | Disable frame detection, splitting, and framed ordering |
+| `--no-merge` | Skip collinear merging of framed text boxes |
+| `--no-reorder` | Keep upstream reading order/roles |
+| `--no-english` | Disable secondary English OCR |
+| `--page-breaks` | Preserve physical page breaks in supported book formats |
+| `--page-separator TEMPLATE` | TXT page separator; empty string disables it |
+| `--model`, `--model-dir`, `--layout-model` | Local model paths |
+| `--fp32`, `--offline`, `--download` | Model precision, cache-only operation, prefetch |
+| `--no-crop`, `--no-split` | Line-image recognition only |
+| `--verbose` | Debug logs (including applied preprocessing) |
+
+The page pipeline cleans the grayscale image, auto-orients, dewarps, splits and
+merges framed lines before recognition, and applies Turath reading-order
+corrections after analysis. Merging is restricted to framed non-spread pages
+to reduce accidental merges in tables and poetry. Dewarped boxes are mapped
+back to the original image with conservative rectangular bounds (searchable text
+alignment on highly curved pages is approximate). Original PDFs are never modified.
+
+**Limitations:** The optional CharLM6 decoder mentioned in the benchmark is not
+included as an inference implementation in this repository; this CLI uses
+Waraqa's existing CTC decoding and does not claim the full +LM6 benchmark
+accuracy. The book pipeline uses version-specific Waraqa 0.1.2 hooks because
+upstream does not expose a public page-analyzer callback. Do not run stock
+Waraqa conversions concurrently in the same Python process as this adapter.
+The CLI can also be invoked with `python -m waraqa_turath`.
+
+### Python API
 
 ```python
-from waraqa_turath import load_turath_reader, clean_turath_page_gray
+from waraqa_turath import load_turath_reader
 
-reader = load_turath_reader()  # auto-downloads waraqa-turath-h96.onnx from Hugging Face
-print(reader.read("line_crop.png").text)
+reader = load_turath_reader()
+print(reader.read("line_crop.png"))
 ```
+
+Tests: `python -m pip install -e '.[test]'` followed by `python -m pytest`.
 
 ---
 
