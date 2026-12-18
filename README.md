@@ -10,6 +10,14 @@ Scaled up and domain-finetuned from [`ieasybooks/waraqa`](https://github.com/iea
 
 ---
 
+## Visual Before & After on Unseen Classical Scans
+
+![Before vs After Classical Line Reading](assets/01_before_after_ocr_lines.png)
+
+![Before vs After 1893 Bulaq Framed Layout & Grayscale Cleaning](assets/02_before_after_bulaq_framed_layout.png)
+
+---
+
 ## What's Inside This Repository
 
 | Path | Purpose |
